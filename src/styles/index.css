@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  /* DUEDC Exact Verified Brand Palette — Royal Purple, Deep Indigo & Lavender */
+  --color-forest: #4C148A;
+  --color-forest-mid: #6D28D9;
+  --color-forest-dark: #231942;
+  --color-forest-deep: #0B0026;
+  --color-forest-light: #DDD6FE;
+
+  /* Crisp Off-White & Signature Soft Lavender Surfaces */
+  --color-sand: #F6F0FC;
+  --color-sand-light: #F4F1FF;
+  --color-sand-bg: #FFFFFF;
+
+  /* DUEDC Exact Electric Orange Accent */
+  --color-coral: #FF6002;
+  --color-coral-light: #FFB96D;
+  --color-coral-dark: #C84300;
+  --color-amber: #F97316;
+
+  /* Supporting Neutrals (from duedc.com Tailwind slate palette) */
+  --color-charcoal: #1B1433;
+  --color-muted: #62748E;
+  --color-line: #E2DCF0;
+
+  /* Fonts */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-sand-bg);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-sand-bg);
+    color: var(--color-charcoal);
+  }
+
+  ::selection {
+    background-color: rgba(255, 96, 2, 0.22);
+    color: #231942;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle editorial film grain overlay for dark hero / footer depth */
+.editorial-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* DUEDC-matched layered tonal surface gradients (color-only) */
+.surface-dark-green {
+  background-image: linear-gradient(135deg, #0b0026 0%, #231942 52%, #4c148a 100%);
+}
+
+.surface-forest {
+  background-image: linear-gradient(135deg, #2a0d5e 0%, #4c148a 58%, #6d28d9 100%);
+}
+
+.surface-sand-soft {
+  background-image: radial-gradient(ellipse 110% 75% at 0% 100%, #ffdbce88 0%, transparent 55%),
+    radial-gradient(ellipse 95% 70% at 100% 0%, #eedcffaa 0%, transparent 55%),
+    linear-gradient(180deg, #f6f0fc 0%, #f4f1ff 100%);
+}
+
+.cta-coral-gradient {
+  background-image: linear-gradient(135deg, #ff6002 0%, #f97316 100%);
+}
+
+.cta-coral-gradient:hover {
+  background-image: linear-gradient(135deg, #e55300 0%, #ea580c 100%);
+}
+
+/* Hairline horizontal rule utility */
+.editorial-rule {
+  height: 1px;
+  background-color: rgba(36, 51, 43, 0.14);
+}
+
+.editorial-rule-light {
+  height: 1px;
+  background-color: rgba(250, 248, 241, 0.16);
+}
+
+/* Continuous partner marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Tabular figures for metrics, dates, counts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars inside horizontal filter strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D Perspective & Depth Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.translate-z-12 {
+  transform: translateZ(12px);
+}
+
+.translate-z-24 {
+  transform: translateZ(24px);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
